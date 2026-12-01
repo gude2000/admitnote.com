@@ -771,7 +771,58 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   </ul>
 </section>
 
-<!-- ── SECTION 5: CLINICAL SCORES ── -->
+<!-- ── SECTION 5: EPIC EHR INTEGRATION ── -->
+<section class="manual-section reveal" id="epic">
+  <span class="section-label">// 5. Epic EHR integration</span>
+  <h2 class="section-title">Epic EHR Integration</h2>
+  <p class="section-desc">
+    AdmitNote connects to Epic via <strong>SMART on FHIR</strong>, pulling chart data
+    directly into your encounter so the AI-generated note is reconciled with
+    what the EHR already knows.
+  </p>
+
+  <h3 class="subheading">What it pulls</h3>
+  <ul class="body-list">
+    <li><strong>Demographics</strong> — name, DOB, sex, preferred language</li>
+    <li><strong>Active problem list</strong> — conditions with onset dates</li>
+    <li><strong>Current medications</strong> — drug, dose, route, frequency</li>
+    <li><strong>Allergies</strong> — substance, reaction, severity</li>
+    <li><strong>Recent labs</strong> — most recent value per test, with reference ranges and abnormal flags</li>
+    <li><strong>Vitals</strong> — most recent set including BP, HR, temp, RR, O₂ sat</li>
+    <li><strong>Current encounter</strong> — type, admission date, reason for visit</li>
+  </ul>
+
+  <h3 class="subheading">How it works</h3>
+  <ol class="body-list">
+    <li>Tap <strong>Connect to Epic</strong> on the New Note screen</li>
+    <li>Log in with your hospital Epic credentials and select the patient</li>
+    <li>AdmitNote fetches the chart data (read-only — six FHIR R4 resources, zero writes)</li>
+    <li>A green indicator confirms the connection and shows the patient ID</li>
+    <li>Record your encounter as usual — when you tap <strong>Structure</strong>, the AI uses both your dictation and the chart data to generate the note</li>
+  </ol>
+  <p class="body-text">
+    The result is a note where the medication list matches the MAR, allergies aren't missed,
+    and the assessment references actual lab values and vitals from the chart.
+  </p>
+
+  <h3 class="subheading">Privacy &amp; security</h3>
+  <ul class="body-list">
+    <li>Tokens are stored in memory only — never in localStorage, cookies, or on disk</li>
+    <li>The OAuth client secret stays server-side (Vercel serverless functions)</li>
+    <li>Patient data from FHIR is used transiently in the AI prompt and is not persisted</li>
+    <li>The integration is read-only — AdmitNote never writes back to the chart</li>
+  </ul>
+
+  <h3 class="subheading">Availability</h3>
+  <p class="body-text">
+    AdmitNote is registered on Epic's App Orchard developer portal and sandbox-tested.
+    Production access requires activation by each health system's Epic admin.
+    If your hospital runs Epic and you'd like to pilot AdmitNote, contact
+    <a href="mailto:support@admitnote.com" style="color:#d4a85c">support@admitnote.com</a>.
+  </p>
+</section>
+
+<!-- ── SECTION 6: CLINICAL SCORES ── -->
 <section class="manual-section reveal" id="scores">
   <span class="section-label">// 6. Clinical scores</span>
   <h2 class="section-title">Calculators & Pre-Op Evaluation</h2>
@@ -855,7 +906,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 7: PRIVACY ── -->
 <section class="manual-section reveal" id="privacy">
-  <span class="section-label">// 7. Privacy &amp; where your notes live</span>
+  <span class="section-label">// 8. Privacy &amp; where your notes live</span>
   <h2 class="section-title">Different by design</h2>
   <p class="section-desc">
     Most AI scribes store your full patient transcripts on their servers. <strong>AdmitNote doesn't.</strong>
