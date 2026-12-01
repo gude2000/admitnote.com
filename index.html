@@ -1180,8 +1180,8 @@ footer {
     <h1>Clinical notes.<br><em>Written by AI.</em><br>Reviewed by you.</h1>
     <p class="hero-sub">
       AdmitNote transforms spoken patient encounters into complete,
-      structured H&amp;P notes in seconds — powered by AI, built for
-      hospital medicine.
+      structured H&amp;P notes in seconds — powered by AI, integrated
+      with Epic, built for hospital medicine.
     </p>
     <div class="hero-actions">
       <a href="https://admitnote-web.vercel.app" class="btn-primary hero-track-btn">
@@ -1243,7 +1243,7 @@ footer {
     <div class="workflow-header reveal">
       <div class="section-label">// How It Works</div>
       <h2 class="section-title">Speak naturally.<br>The AI does the rest.</h2>
-      <p class="section-sub">Five steps from encounter to export — no templates, no clicking through forms.</p>
+      <p class="section-sub">Six steps from encounter to export — no templates, no clicking through forms.</p>
     </div>
     <div class="steps reveal">
       <div class="step">
@@ -1252,9 +1252,14 @@ footer {
         <div class="step-desc">Speak during or after the encounter in natural language</div>
       </div>
       <div class="step">
+        <div class="step-num"><span class="step-icon">🏥</span></div>
+        <div class="step-title">Epic Pull</div>
+        <div class="step-desc">If connected, pulls meds, labs, allergies, and problems from Epic</div>
+      </div>
+      <div class="step">
         <div class="step-num"><span class="step-icon">🧠</span></div>
         <div class="step-title">Structure</div>
-        <div class="step-desc">AI organizes into a complete H&amp;P with all sections</div>
+        <div class="step-desc">AI merges dictation + EHR data into a complete H&amp;P</div>
       </div>
       <div class="step">
         <div class="step-num"><span class="step-icon">➕</span></div>
@@ -1492,6 +1497,11 @@ footer {
       <p class="section-sub">Built by a physician who got tired of spending more time documenting than doctoring.</p>
     </div>
     <div class="features-grid reveal">
+      <div class="feature-card accent-blue" style="border:1px solid rgba(37,99,235,0.3); background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(13,27,42,0.5));">
+        <div class="feature-icon icon-blue">🏥</div>
+        <div class="feature-title">Epic EHR Integration</div>
+        <div class="feature-desc">Connect to Epic via SMART on FHIR and pull the patient’s problem list, medications, allergies, labs, and vitals directly into note generation. The AI produces chart-reconciled H&amp;P notes without you re-dictating what’s already documented. Read-only, HIPAA-compliant, zero PHI stored.</div>
+      </div>
       <div class="feature-card">
         <div class="feature-icon icon-blue">🎙️</div>
         <div class="feature-title">AI-Powered Transcription</div>
@@ -1520,7 +1530,7 @@ footer {
       <div class="feature-card">
         <div class="feature-icon icon-red">📋</div>
         <div class="feature-title">EHR-Ready Section Copy</div>
-        <div class="feature-desc">Every section of the note — HPI, ROS, Physical Exam, Assessment, Plan, ICD-10 — has its own one-tap Copy button. Paste HPI into HPI, A&amp;P into A&amp;P. Works with the way Epic, Cerner, Meditech, and Oracle Health want you to chart, instead of fighting it.</div>
+        <div class="feature-desc">Every section of the note — HPI, ROS, Physical Exam, Assessment, Plan, ICD-10 — has its own one-tap Copy button. Paste HPI into HPI, A&amp;P into A&amp;P. Works with the way Epic, Cerner, Meditech, and Oracle Health want you to chart. With Epic FHIR integration, your note is already reconciled with the chart before you paste it.</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon icon-blue">🔗</div>
