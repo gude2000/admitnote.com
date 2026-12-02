@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdmitNote — Privacy Policy</title>
+<meta name="description" content="Privacy Policy for AdmitNote. How we handle patient data, audio recordings, and clinical notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #152338;
+  --navy-light: #1E3050;
+  --blue: #2563EB;
+  --blue-bright: #3B82F6;
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --white: #F8FAFC;
+  --white-dim: rgba(248,250,252,0.7);
+  --white-faint: rgba(248,250,252,0.12);
+  --border: rgba(255,255,255,0.08);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  padding: 16px 40px;
+  display: flex; align-items:center; justify-content:space-between;
+  background: rgba(13,27,42,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size:1.15rem; font-weight:600;
+  color: var(--white); text-decoration:none;
+  display:flex; align-items:center; gap:10px;
+}
+.nav-logo-icon {
+  width:32px; height:32px;
+  background: linear-gradient(135deg, var(--blue), #1D4ED8);
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+}
+.nav-links { display:flex; gap:4px; list-style:none; flex-wrap:wrap; justify-content:flex-end; }
+.nav-links a {
+  color: var(--white-dim); text-decoration:none;
+  font-size:0.78rem; padding:4px 12px;
+  border-radius:12px; border:1px solid transparent;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  color: var(--white);
+  border-color: var(--border);
+  background: var(--white-faint);
+}
+.nav-cta {
+  background: var(--blue) !important;
+  color: var(--white) !important;
+  border-color: var(--blue) !important;
+  font-weight: 500 !important;
+}
+
+.privacy-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+}
+
+.privacy-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.privacy-header h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.privacy-header .effective {
+  color: var(--white-dim);
+  font-size: 0.9rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 2.5rem 0 0.75rem;
+}
+
+.privacy-container p,
+.privacy-container li {
+  color: var(--white-dim);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+
+.privacy-container ul,
+.privacy-container ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.privacy-container li {
+  margin-bottom: 0.4rem;
+}
+
+.privacy-container a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(201,168,76,0.3);
+  text-underline-offset: 3px;
+}
+.privacy-container a:hover {
+  text-decoration-color: var(--gold);
+}
+
+.privacy-container strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.88rem;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--white-dim);
+}
+.data-table th {
+  color: var(--white);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.data-table td:first-child { color: var(--white); font-weight: 400; }
+
+.contact-block {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--white-dim);
+}
+
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--white-dim);
+  font-size: 0.8rem;
+}
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  nav { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .privacy-header h1 { font-size: 1.6rem; }
+  .section-title { font-size: 1.1rem; }
+  .data-table { font-size: 0.8rem; }
+  .data-table th, .data-table td { padding: 0.4rem 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-icon">📋</span>
+    AdmitNote
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="manual.html">Manual</a></li>
+    <li><a href="privacy.html" style="color:var(--white)">Privacy</a></li>
+    <li><a href="tos.html">Terms</a></li>
+    <li><a href="https://admitnote-web.vercel.app" class="nav-cta">Launch app &rarr;</a></li>
+  </ul>
+</nav>
+
+<div class="privacy-container">
+
+<div class="privacy-header">
+  <h1>Privacy Policy</h1>
+  <p class="effective">Effective date: December 1, 2026</p>
+</div>
+
+<p>AdmitNote is a clinical documentation platform operated by Jose Gude MD, MBI ("AdmitNote," "we," "us"). This Privacy Policy describes what data we collect, what we don't collect, how we handle patient information, and what third-party services are involved.</p>
+
+<h2 class="section-title">1. The Core Principle</h2>
+<p>Most AI scribes store full patient transcripts on their servers. AdmitNote doesn't. Notes live on your device, not ours. The architecture below is built around that principle.</p>
+
+<h2 class="section-title">2. What We Collect</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>Data</th><th>Purpose</th><th>Stored where</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Your email address</td><td>Passwordless sign-in (magic link)</td><td>Our server (Supabase)</td></tr>
+    <tr><td>Subscription status + Stripe customer ID</td><td>Billing and feature gating</td><td>Our server + Stripe</td></tr>
+    <tr><td>Monthly note counter (an integer)</td><td>Free-tier usage limits</td><td>Our server</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section-title">3. What We Do NOT Collect or Store</h2>
+<ul>
+  <li>Patient names, initials, medical record numbers, or any identifying details</li>
+  <li>Your clinical text, structured notes, assessment and plan output, or any note content</li>
+  <li>Audio recordings of patient encounters</li>
+  <li>EHR data retrieved via FHIR (demographics, medications, labs, etc.)</li>
+  <li>IP addresses or device fingerprints for tracking purposes</li>
+</ul>
+
+<h2 class="section-title">4. Where Your Notes Live</h2>
+<p>Notes are stored in your browser's IndexedDB on the device where you created them. They are never uploaded to AdmitNote's servers as plaintext.</p>
+<p>Cross-device handoff uses end-to-end encryption (AES-256-GCM with an ECDH key exchange). The encrypted ciphertext passes through our relay server for up to 15 minutes, during which we cannot read its contents. After pickup or expiration, it is deleted.</p>
+<p>Auto-delete removes unlocked notes after 48 hours. Locked notes persist until you manually delete them. Clearing your browser data erases all local notes.</p>
+
+<h2 class="section-title">5. PHI De-identification</h2>
+<p>Before any text is sent to the AI (Whisper transcription, Claude note structuring, assessment and plan generation), AdmitNote applies <strong>HIPAA Safe Harbor de-identification</strong> (45 CFR &sect; 164.514(b)(2)) to strip all 18 categories of protected health information: names, geographic data smaller than a state, dates (except year), phone numbers, fax numbers, email addresses, Social Security numbers, medical record numbers, health plan beneficiary numbers, account numbers, certificate/license numbers, vehicle identifiers and serial numbers, device identifiers and serial numbers, web URLs, IP addresses, biometric identifiers, full-face photographs, and any other unique identifying number.</p>
+<p>Automated de-identification is best-effort on free-text. You remain responsible for verifying that no PHI passes through. A de-identification report showing what was removed is visible on each note.</p>
+
+<h2 class="section-title">6. EHR Data (SMART on FHIR)</h2>
+<p>When you connect AdmitNote to your EHR, it reads patient data through the FHIR R4 API (SMART on FHIR, OAuth 2.0 authorization code flow). This data is used in a single request to generate the note and is then discarded.</p>
+<ul>
+  <li>The integration is <strong>read-only</strong> &mdash; six FHIR resource types, zero write operations</li>
+  <li>OAuth access tokens are held in memory only, never persisted to disk, localStorage, or cookies on the client</li>
+  <li>The OAuth client secret remains server-side (Vercel serverless functions) and is never exposed to the browser</li>
+  <li>EHR data is not stored, logged, or cached on any AdmitNote server</li>
+</ul>
+
+<h2 class="section-title">7. Third-Party Services</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>Service</th><th>What it receives</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>OpenAI (Whisper API)</td><td>De-identified audio</td><td>Speech-to-text transcription</td></tr>
+    <tr><td>Anthropic (Claude API)</td><td>De-identified text</td><td>Note structuring and A&P generation</td></tr>
+    <tr><td>Supabase</td><td>Email, subscription status, encrypted handoff ciphertext</td><td>Auth, billing, cross-device relay</td></tr>
+    <tr><td>Stripe</td><td>Payment method (via their hosted form)</td><td>Subscription billing</td></tr>
+    <tr><td>Vercel</td><td>Serverless function execution</td><td>OAuth proxy, FHIR data fetch, API relay</td></tr>
+  </tbody>
+</table>
+<p>AdmitNote does not sell, share, or provide your data to any other party. We do not use your clinical data for AI model training. Both OpenAI and Anthropic's API terms prohibit using API-submitted data for training when opted out, and AdmitNote has opted out.</p>
+
+<h2 class="section-title">8. Data Retention</h2>
+<ul>
+  <li><strong>Notes:</strong> stored on your device only. Auto-deleted after 48 hours unless locked. No server-side copies.</li>
+  <li><strong>Audio:</strong> not retained after transcription. The audio is sent to Whisper, the transcript is returned, and the audio is discarded.</li>
+  <li><strong>EHR data:</strong> used in a single API call and discarded. Not stored or cached.</li>
+  <li><strong>Account data:</strong> your email and subscription status are retained as long as your account exists. Contact us to delete your account.</li>
+  <li><strong>Handoff ciphertext:</strong> deleted after pickup or after 15 minutes, whichever comes first.</li>
+</ul>
+
+<h2 class="section-title">9. Your Rights</h2>
+<p>You may request deletion of your account and all associated data (email, subscription record, note counter) by contacting us. Since notes are stored on your device, only you can delete them. We cannot access, retrieve, or recover notes from your device.</p>
+
+<h2 class="section-title">10. Children's Privacy</h2>
+<p>AdmitNote is a professional tool for licensed clinicians. It is not directed at individuals under 18 and we do not knowingly collect personal information from minors.</p>
+
+<h2 class="section-title">11. Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time. The effective date at the top indicates when the current version took effect. Continued use of AdmitNote after a change constitutes acceptance.</p>
+
+<h2 class="section-title">12. Contact</h2>
+<div class="contact-block">
+  <strong>AdmitNote</strong><br>
+  Jose Gude MD, MBI<br>
+  Boise, Idaho<br>
+  <a href="mailto:support@admitnote.com">support@admitnote.com</a><br>
+  <a href="https://admitnote.com">admitnote.com</a>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 AdmitNote &mdash; Jose Gude MD, MBI &nbsp;|&nbsp;
+  <a href="privacy.html">Privacy</a> &nbsp;|&nbsp;
+  <a href="tos.html">Terms</a> &nbsp;|&nbsp;
+  <a href="mailto:support@admitnote.com">support@admitnote.com</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdmitNote — Terms of Service</title>
+<meta name="description" content="Terms of Service for AdmitNote, the ambient clinical documentation platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #152338;
+  --navy-light: #1E3050;
+  --blue: #2563EB;
+  --blue-bright: #3B82F6;
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --white: #F8FAFC;
+  --white-dim: rgba(248,250,252,0.7);
+  --white-faint: rgba(248,250,252,0.12);
+  --border: rgba(255,255,255,0.08);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  padding: 16px 40px;
+  display: flex; align-items:center; justify-content:space-between;
+  background: rgba(13,27,42,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size:1.15rem; font-weight:600;
+  color: var(--white); text-decoration:none;
+  display:flex; align-items:center; gap:10px;
+}
+.nav-logo-icon {
+  width:32px; height:32px;
+  background: linear-gradient(135deg, var(--blue), #1D4ED8);
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+}
+.nav-links { display:flex; gap:4px; list-style:none; flex-wrap:wrap; justify-content:flex-end; }
+.nav-links a {
+  color: var(--white-dim); text-decoration:none;
+  font-size:0.78rem; padding:4px 12px;
+  border-radius:12px; border:1px solid transparent;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  color: var(--white);
+  border-color: var(--border);
+  background: var(--white-faint);
+}
+.nav-cta {
+  background: var(--blue) !important;
+  color: var(--white) !important;
+  border-color: var(--blue) !important;
+  font-weight: 500 !important;
+}
+
+/* ── CONTENT ── */
+.tos-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+}
+
+.tos-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.tos-header h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.tos-header .effective {
+  color: var(--white-dim);
+  font-size: 0.9rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 2.5rem 0 0.75rem;
+}
+
+.tos-container p,
+.tos-container li {
+  color: var(--white-dim);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+
+.tos-container ul,
+.tos-container ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.tos-container li {
+  margin-bottom: 0.4rem;
+}
+
+.tos-container a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(201,168,76,0.3);
+  text-underline-offset: 3px;
+}
+.tos-container a:hover {
+  text-decoration-color: var(--gold);
+}
+
+.tos-container strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.contact-block {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--white-dim);
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--white-dim);
+  font-size: 0.8rem;
+}
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  nav { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .tos-header h1 { font-size: 1.6rem; }
+  .section-title { font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-icon">📋</span>
+    AdmitNote
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="manual.html">Manual</a></li>
+    <li><a href="manual.html#privacy">Privacy</a></li>
+    <li><a href="tos.html" style="color:var(--white)">Terms</a></li>
+    <li><a href="https://admitnote-web.vercel.app" class="nav-cta">Launch app &rarr;</a></li>
+  </ul>
+</nav>
+
+<div class="tos-container">
+
+<div class="tos-header">
+  <h1>Terms of Service</h1>
+  <p class="effective">Effective date: December 1, 2026</p>
+</div>
+
+<p>These Terms of Service ("Terms") govern your use of AdmitNote, a clinical documentation platform operated by Jose Gude MD, MBI ("AdmitNote," "we," "us," or "our"). By accessing or using AdmitNote, you agree to be bound by these Terms. If you do not agree, do not use the service.</p>
+
+<h2 class="section-title">1. Eligibility and Permitted Use</h2>
+<p>AdmitNote is designed for licensed healthcare professionals. By using the service, you represent that you are a licensed clinician or are using AdmitNote under the supervision of one. You may use AdmitNote for clinical documentation purposes in connection with your professional duties.</p>
+<p>You may not use AdmitNote for any unlawful purpose, to process data for individuals who have not consented to AI-assisted documentation where such consent is required, or to reverse-engineer, copy, or build a competing product from AdmitNote's technology.</p>
+
+<h2 class="section-title">2. AI-Generated Content</h2>
+<p><strong>AdmitNote uses artificial intelligence to generate clinical documentation from spoken encounters. AI-generated notes are drafts, not finalized medical records.</strong></p>
+<p>You are solely responsible for reviewing, editing, and approving any AI-generated content before incorporating it into a patient's medical record. AdmitNote does not practice medicine, provide medical advice, or render diagnoses. The AI output may contain errors, omissions, or recommendations that are not appropriate for a specific patient or clinical setting.</p>
+<p>By using AdmitNote, you acknowledge that:</p>
+<ul>
+  <li>All AI-generated notes require physician review before use</li>
+  <li>You bear full professional responsibility for any note you sign or submit to the medical record</li>
+  <li>AI-suggested ICD-10 codes, CPT codes, assessments, and plan items are recommendations that you must verify</li>
+  <li>AdmitNote's output does not replace clinical judgment</li>
+</ul>
+
+<h2 class="section-title">3. EHR Integration and Patient Data</h2>
+<p>AdmitNote connects to electronic health record systems via SMART on FHIR. The integration is strictly read-only. AdmitNote reads patient data (demographics, problem list, medications, allergies, labs, vitals, and encounter information) solely to inform the AI-generated note.</p>
+<p>You are responsible for:</p>
+<ul>
+  <li>Ensuring you have appropriate authorization to access patient data through AdmitNote</li>
+  <li>Obtaining any patient consent required by your institution's policies or applicable law</li>
+  <li>Complying with HIPAA and any other applicable privacy regulations in your use of AdmitNote</li>
+</ul>
+<p>AdmitNote does not write to the EHR. No patient data retrieved via FHIR is stored on AdmitNote's servers. Access tokens are held in memory only and are never persisted to disk or browser storage. The client secret used for token exchange remains server-side and is never exposed to the browser.</p>
+
+<h2 class="section-title">4. Accounts and Authentication</h2>
+<p>AdmitNote uses passwordless authentication via one-time sign-in links sent to your email. You are responsible for maintaining the security of your email account and for all activity that occurs under your AdmitNote account.</p>
+<p>You may not share your account with others or allow others to access AdmitNote through your credentials. If you become aware of unauthorized use of your account, contact us immediately.</p>
+
+<h2 class="section-title">5. Audio Recording and Transcription</h2>
+<p>AdmitNote records audio of clinical encounters for the purpose of transcription and note generation. By using the recording feature, you represent that:</p>
+<ul>
+  <li>You have obtained any consent required by your institution, state law, or applicable regulations before recording a patient encounter</li>
+  <li>You understand that audio is transmitted to a third-party transcription service (OpenAI Whisper API) for processing</li>
+  <li>Audio recordings are processed transiently and are not retained by AdmitNote after transcription</li>
+</ul>
+
+<h2 class="section-title">6. HIPAA and Privacy</h2>
+<p>AdmitNote applies HIPAA Safe Harbor de-identification to transcribed text before transmitting it to the AI for note generation. However, de-identification is not guaranteed to be complete in all cases. You remain responsible for ensuring that your use of AdmitNote complies with HIPAA and your institution's privacy policies.</p>
+<p>For more detail on how AdmitNote handles data, see our <a href="manual.html#privacy">Privacy Policy</a>.</p>
+<p>If your institution requires a Business Associate Agreement (BAA), contact us at the address below.</p>
+
+<h2 class="section-title">7. Data Retention and Deletion</h2>
+<p>Notes stored on-device are subject to a 48-hour auto-delete policy unless locked by the user. Locked notes persist until explicitly deleted. Notes are stored locally on your device and are not transmitted to or stored on AdmitNote's servers except during the AI processing step.</p>
+<p>You may delete all locally stored notes at any time through the app's settings.</p>
+
+<h2 class="section-title">8. Intellectual Property</h2>
+<p>AdmitNote and its technology, design, and documentation are the property of Jose Gude MD, MBI. You are granted a limited, non-exclusive, non-transferable, revocable license to use AdmitNote for its intended clinical documentation purpose.</p>
+<p>Notes you generate using AdmitNote are your clinical work product. AdmitNote claims no ownership over your notes, transcripts, or clinical content.</p>
+
+<h2 class="section-title">9. Fees and Subscriptions</h2>
+<p>AdmitNote offers a free tier and a paid Pro tier. Pricing, features, and limits for each tier are described on the <a href="manual.html#pricing">pricing page</a>. We reserve the right to change pricing with 30 days' notice. Active subscriptions are managed through Stripe and are subject to Stripe's terms of service.</p>
+
+<h2 class="section-title">10. Disclaimer of Warranties</h2>
+<p><strong>AdmitNote is provided "as is" and "as available" without warranties of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, or non-infringement.</strong></p>
+<p>We do not warrant that:</p>
+<ul>
+  <li>AI-generated notes will be accurate, complete, or clinically appropriate</li>
+  <li>The service will be uninterrupted, secure, or error-free</li>
+  <li>EHR integration will function with every EHR configuration or version</li>
+  <li>De-identification will remove all protected health information in every case</li>
+</ul>
+
+<h2 class="section-title">11. Limitation of Liability</h2>
+<p>To the maximum extent permitted by law, AdmitNote and its owner shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or clinical outcomes, arising from your use of or inability to use the service.</p>
+<p>Our total aggregate liability for any claim arising from these Terms or your use of AdmitNote shall not exceed the amount you paid to AdmitNote in the twelve months preceding the claim, or $500, whichever is greater.</p>
+
+<h2 class="section-title">12. Indemnification</h2>
+<p>You agree to indemnify and hold harmless AdmitNote and its owner from any claims, damages, losses, or expenses (including reasonable attorney's fees) arising from your use of the service, your violation of these Terms, or your violation of any applicable law or regulation.</p>
+
+<h2 class="section-title">13. Termination</h2>
+<p>You may stop using AdmitNote at any time. We may suspend or terminate your access if you violate these Terms or if continued access poses a security or legal risk. Upon termination, your right to use AdmitNote ends immediately. Locally stored notes remain on your device.</p>
+
+<h2 class="section-title">14. Changes to These Terms</h2>
+<p>We may update these Terms from time to time. The effective date at the top of this page indicates when the current version took effect. Continued use of AdmitNote after a change constitutes acceptance of the revised Terms.</p>
+
+<h2 class="section-title">15. Governing Law</h2>
+<p>These Terms are governed by the laws of the State of Idaho, without regard to conflict-of-law principles. Any dispute arising from these Terms shall be resolved in the courts of Ada County, Idaho.</p>
+
+<h2 class="section-title">16. Contact</h2>
+<div class="contact-block">
+  <strong>AdmitNote</strong><br>
+  Jose Gude MD, MBI<br>
+  Boise, Idaho<br>
+  <a href="mailto:support@admitnote.com">support@admitnote.com</a><br>
+  <a href="https://admitnote.com">admitnote.com</a>
+</div>
+
+</div>
+
+<footer>
+  &copy; 2026 AdmitNote &mdash; Jose Gude MD, MBI &nbsp;|&nbsp;
+  <a href="manual.html#privacy">Privacy</a> &nbsp;|&nbsp;
+  <a href="tos.html">Terms</a> &nbsp;|&nbsp;
+  <a href="mailto:support@admitnote.com">support@admitnote.com</a>
+</footer>
+
+</body>
+</html>
