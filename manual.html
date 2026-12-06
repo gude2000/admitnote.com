@@ -983,12 +983,20 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <span class="section-label">// 7. EHR integration</span>
   <h2 class="section-title">EHR Integration (Epic, Cerner, and more)</h2>
   <p class="section-desc">
-    AdmitNote connects to your EHR via <strong>SMART on FHIR</strong>, pulling chart data
-    directly into your encounter so the AI-generated note is reconciled with
-    what the EHR already knows.
+    Integration with Epic, Oracle Health (Cerner) and other EHRs via <strong>SMART on FHIR</strong> is coming soon.
+    It works in two directions: chart data is pulled into your encounter so the AI-generated note is reconciled
+    with what the EHR already knows, and <strong>Export to EHR</strong> files the finished note back to the chart.
   </p>
 
-  <h3 class="subheading">What it pulls</h3>
+  <div class="callout info">
+    <div class="callout-title">ℹ Coming soon</div>
+    <div class="callout-desc">
+      The integration is built and working in vendor sandboxes. It is not yet switched on at any hospital.
+      Until your health system activates it, use <strong>Copy</strong> to move notes into the EHR.
+    </div>
+  </div>
+
+  <h3 class="subheading">What it reads</h3>
   <ul class="body-list">
     <li><strong>Demographics</strong> — name, DOB, sex, preferred language</li>
     <li><strong>Active problem list</strong> — conditions with onset dates</li>
@@ -1003,7 +1011,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <ol class="body-list">
     <li>Tap <strong>Connect to Epic</strong> on the New Note screen</li>
     <li>Log in with your hospital Epic credentials and select the patient</li>
-    <li>AdmitNote fetches the chart data (read-only — six FHIR R4 resources, zero writes)</li>
+    <li>The app fetches the chart data listed above (FHIR R4)</li>
     <li>A green indicator confirms the connection and shows the patient ID</li>
     <li>Record your encounter as usual — when you tap <strong>Structure</strong>, the AI uses both your dictation and the chart data to generate the note</li>
   </ol>
@@ -1012,19 +1020,27 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     and the assessment references actual lab values and vitals from the chart.
   </p>
 
+  <h3 class="subheading">Export to EHR</h3>
+  <p class="body-text">
+    When connected, the note page shows <strong>Export to EHR</strong>. It sends the same text as Copy
+    (no hidden plan items, no Check First) to the chart as a clinical note: an H&amp;P from AdmitNote,
+    a progress note from ProgNote. Nothing is written until you tap the button, and it is the only thing
+    the apps write to the chart. Review the note first; you remain its author.
+  </p>
+
   <h3 class="subheading">Privacy &amp; security</h3>
   <ul class="body-list">
     <li>Tokens are stored in memory only — never in localStorage, cookies, or on disk</li>
     <li>The OAuth client secret stays server-side (Vercel serverless functions)</li>
     <li>Patient data from FHIR is used transiently in the AI prompt and is not persisted</li>
-    <li>The integration is read-only — AdmitNote never writes back to the chart</li>
+    <li>The only write is the note you export yourself. The apps never change orders, medications, problems or any other chart data</li>
   </ul>
 
   <h3 class="subheading">Availability</h3>
   <p class="body-text">
-    AdmitNote is registered on Epic's App Orchard and Oracle Health's (Cerner) developer portal, with sandbox testing underway for both platforms.
-    Production access requires activation by each health system's Epic admin.
-    If your hospital runs Epic and you'd like to pilot AdmitNote, contact
+    AdmitNote is registered with Epic and with Oracle Health's (Cerner) developer portal, with sandbox testing underway for both.
+    Other EHRs that support SMART on FHIR are planned. Production access requires activation by each health system's EHR administrator.
+    If you'd like to pilot HospitalNotes at your hospital, contact
     <a href="mailto:support@admitnote.com" style="color:#d4a85c">support@admitnote.com</a>.
   </p>
 </section>
