@@ -496,7 +496,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <p>
     HospitalNotes is the name for three apps that follow one patient through a hospital stay.
     <strong>AdmitNote</strong> writes the admission H&amp;P. <strong>ProgNote</strong> writes the daily
-    progress note, starting from that H&amp;P. <strong>DCNote</strong>, not yet released, will write the
+    progress note, starting from that H&amp;P. <strong>DCNote</strong>, a page inside ProgNote, writes the
     discharge summary from both. This manual covers each app in turn, then what they share:
     handoff, EHR integration, pricing, privacy and troubleshooting.
   </p>
@@ -759,10 +759,10 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <h3 class="subheading">The first note (Round page)</h3>
   <ul class="step-list">
     <li><div class="step-num">1</div><div class="step-text">Fill in <strong>initials</strong> and <strong>reason for admission</strong>. MRN is optional.</div></li>
-    <li><div class="step-num">2</div><div class="step-text">Check the <strong>admission date</strong>. The admission date is Hospital Day 1 and the day number follows from it, so antibiotic and medication day counts stay consistent.</div></li>
+    <li><div class="step-num">2</div><div class="step-text">Check the <strong>admission date</strong>. The admission date is Hospital Day 1 and the day number follows from it, so antibiotic and medication day counts stay consistent. If the day number you enter does not match the admission date, a warning shows both and offers a one-tap fix for either.</div></li>
     <li><div class="step-num">3</div><div class="step-text">If the H&amp;P came from AdmitNote it is already attached. Otherwise open <strong>Admission H&amp;P</strong> and paste it, or leave it empty and dictate the problems.</div></li>
     <li><div class="step-num">4</div><div class="step-text">Tap <strong>Record rounds</strong> and dictate, or choose <strong>Paste dictation</strong>. Say what you would say on rounds: overnight events, vitals, exam, labs, cultures, and your plan.</div></li>
-    <li><div class="step-num">5</div><div class="step-text">The note is usually ready in one to two minutes. Antimicrobials, current meds, discharge goals and Check First are written in a second pass and appear shortly after.</div></li>
+    <li><div class="step-num">5</div><div class="step-text">The note arrives in three steps. Subjective, exam and labs appear first, usually within about 15 seconds, so you can start reading. The assessment and plan follows, usually within a minute. Antimicrobials, current meds, discharge goals, Check First and the hospital course are written in the background and appear shortly after.</div></li>
   </ul>
 
   <h3 class="subheading">The next day: New note</h3>
@@ -771,6 +771,19 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     list, plan, medications, antimicrobial courses, allergies, code status and discharge goals carried forward.
     Subjective and exam start empty. Vitals, labs and cultures still show yesterday's values, and a banner says so,
     until you tap <strong>+ Add More Info</strong>, dictate today's findings, and tap <strong>Regenerate Note</strong>.
+  </p>
+  <p class="body-text">
+    Start the new note from the latest day. If you tap <strong>New note</strong> on an older day while a later
+    note exists, or when today's note has already been started, ProgNote stops and asks which you mean, so a note
+    is never built from the wrong day.
+  </p>
+
+  <h3 class="subheading">When a new version is out</h3>
+  <p class="body-text">
+    ProgNote is updated often. When the tab you have open is older than the current version, a notice appears at
+    the top with a <strong>Reload</strong> button. ProgNote will not generate or regenerate a note, or read a
+    discharge dictation, on an outdated version: it asks you to reload first. What you typed on the Round page is
+    kept across the reload.
   </p>
 
   <h3 class="subheading">Add More Info and Regenerate</h3>
@@ -798,6 +811,8 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <h3 class="subheading">Assessment &amp; Plan</h3>
   <ul class="body-list">
     <li><strong>A / R / C:</strong> each problem is Active, Resolved or Chronic. Tap the letter to change it. A resolved problem shows the hospital day and date it resolved.</li>
+    <li><strong>Trajectory:</strong> each active problem is marked new, improving, stable, not improving or worsening, and the first line of the assessment has to agree with that word.</li>
+    <li><strong>Problems defined by a lab value resolve by rule.</strong> Hypokalemia, hyponatremia, anemia, thrombocytopenia, leukocytosis, acute kidney injury and similar problems change to Resolved after <strong>two consecutive normal values</strong>, not one. The ranges are standard adult ranges (for example potassium 3.5 to 5.0, sodium 135 to 145, platelets 150 to 450); hemoglobin and hematocrit use the patient's sex, and acute kidney injury uses the stated baseline creatinine. If you set such a problem back to Active it stays active. A problem that names two conditions is left to you.</li>
     <li><strong>Linked conditions stay together</strong> ("Acute hypoxemic respiratory failure due to pneumonia") with both ICD-10 codes kept for billing. If one part resolves, the first plan line says so.</li>
     <li><strong>−</strong> hides a plan item, with the same hidden-items reminder as AdmitNote.</li>
     <li><strong>Remove from note</strong>, in the A/R/C menu, takes out a problem that does not belong, such as a duplicate.</li>
@@ -806,11 +821,14 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     <li>Dates are written as dates (12/6/26), never "today" or "yesterday", so a line carried into tomorrow's note still reads correctly.</li>
   </ul>
 
-  <h3 class="subheading">Header: MRN, RN, contact, allergies</h3>
+  <h3 class="subheading">Header: MRN, sex, RN, contact, allergies, code status</h3>
   <ul class="body-list">
+    <li><strong>Sex</strong> is read from the H&amp;P or your dictation and shown beside the MRN. It sets the sex-specific lab ranges. Tap it to change it.</li>
+    <li><strong>Code status</strong> is shown under Allergies, taken from the General section of the plan, so Full Code or DNR is visible at a glance.</li>
     <li><strong>RN</strong> and <strong>Contact</strong> (name, relation, phone) can be typed or dictated: "Patient's RN is Joy at extension 4336", "His daughter Ana is his DPOA, phone 208-555-0142". Both stay on your device and are not part of the note.</li>
     <li><strong>Allergies</strong> are carried forward every day. If none are on record the line reads "not documented" in amber.</li>
     <li><strong>Last edited</strong> shows the time of your last change. After a regeneration, the dropdown beside it opens earlier versions, read-only.</li>
+    <li><strong>Notes row:</strong> a chip for each day's note, an <strong>H&amp;P</strong> chip that opens the admission H&amp;P to read or copy, and a <strong>Discharge summary</strong> chip that opens DCNote for this patient.</li>
   </ul>
 
   <div class="manual-phones">
@@ -830,6 +848,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
   <h3 class="subheading">Objective data</h3>
   <ul class="body-list">
+    <li><strong>Exam</strong> has one line per system, and each finding stays under the system you dictated it for. The exam lines hold findings only, not interpretations you did not say.</li>
     <li><strong>Labs</strong> show today's value with the earlier ones: "Creatinine 1.4 (12/5/26: 1.3, admission 1.5, baseline 0.9)".</li>
     <li><strong>Intake / Output:</strong> the <strong>Sources</strong> button lists what you dictated: PO, IV fluids, urine, stool, last bowel movement.</li>
     <li><strong>Current meds</strong> is collapsed by default. Open it for a quick review without leaving the note.</li>
@@ -846,13 +865,23 @@ footer a { color: var(--blue-bright); text-decoration:none; }
       <div class="manual-phone-frame"><img src="pn-admin.png" alt="ICD-10 and CPT codes in the Administrative section"></div>
       <div class="manual-phone-caption">Administrative</div>
     </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-notesrow.png" alt="Note header with sex, code status and the Notes row"></div>
+      <div class="manual-phone-caption">Header and Notes row</div>
+    </div>
   </div>
 
   <h3 class="subheading">Discharge goals</h3>
   <p class="body-text">
     A checklist tied to the active problems: afebrile for 24 to 48 hours, on oral antibiotics, creatinine at baseline,
     safe disposition. Each goal shows the evidence for its status. A goal with no data today is marked with a question
-    mark, not carried over as met. You can tick a goal yourself.
+    mark, not carried over as met; a goal whose result is still pending counts as not met. You can tick a goal yourself.
+  </p>
+  <p class="body-text">
+    The goals are yours to change. <strong>Edit</strong> rewords a goal, <strong>×</strong> removes one, and
+    <strong>+ Add goal</strong> adds your own. Your wording is kept from day to day and a goal you removed is not
+    added again. The default glucose goal for discharge is 100 to 200 mg/dL, which is wider than the inpatient
+    titration target.
   </p>
 
   <h3 class="subheading">Check First</h3>
@@ -867,7 +896,8 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <p class="body-text">
     Each day's note adds a line per problem to a running hospital course, and picks up consultations and procedures
     from your dictation ("Nephrology saw him this morning, Dr. Okafor", "paracentesis done yesterday, 5 liters removed").
-    The collapsed <strong>Hospital course so far</strong> card near the bottom of the note shows the stay to date.
+    Key study results (CT, echocardiogram, weights) are kept the same way, and the home medication list is read once
+    from the H&amp;P. The collapsed <strong>Hospital course so far</strong> card near the bottom of the note shows the stay to date.
     It is the starting point for the discharge summary and is not copied, exported or printed with the daily note.
   </p>
 
@@ -883,12 +913,196 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 <!-- ── SECTION 4: DCNOTE ── -->
 <section class="manual-section reveal" id="dcnote">
   <span class="section-label">// 4. DCNote: the discharge summary</span>
-  <h2 class="section-title">Planned, not yet released</h2>
+  <h2 class="section-title">The stay is already written</h2>
   <p class="section-desc">
-    DCNote will be started from the last progress note. It will draw on the admission H&amp;P, each day's
-    problem list and its Active / Resolved / Chronic history, the antimicrobial courses, and the last vitals
-    and labs, to draft the hospital course, final diagnoses, discharge medications and follow-up plan.
-    This section will be filled in when DCNote is available.
+    DCNote is a page inside ProgNote. It puts the discharge summary together from what the daily notes already
+    hold, and asks you only for what the last day has to supply. All patients shown in this section are invented.
+  </p>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ DCNote is in testing</div>
+    <div class="callout-desc">
+      DCNote is new. You are the author of the summary: read all of it before it goes in the chart, and check the
+      medication list against the EHR. The home medication list is only as good as the H&amp;P it was read from.
+    </div>
+  </div>
+
+  <div class="manual-phones">
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-top.png" alt="Discharge summary page with the Still needed list"></div>
+      <div class="manual-phone-caption">Still needed</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-dx.png" alt="Final diagnoses and hospital course"></div>
+      <div class="manual-phone-caption">Diagnoses and course</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-condition.png" alt="Condition at discharge, copied from the day's note"></div>
+      <div class="manual-phone-caption">Condition at discharge</div>
+    </div>
+  </div>
+
+  <h3 class="subheading">Opening it</h3>
+  <p class="body-text">
+    Write the last day's progress note first. Then tap <strong>Discharge summary</strong> in the Notes row of any of
+    the patient's notes. The page can be opened on an earlier day to get a head start; it catches up with later
+    notes each time you open it (see "Starting early" below).
+  </p>
+
+  <h3 class="subheading">What is already there</h3>
+  <ul class="body-list">
+    <li><strong>Admission date, discharge date and length of stay.</strong> The discharge date follows today's date until you set it yourself or mark the patient discharged.</li>
+    <li><strong>Final diagnoses</strong> from the last note's problem list, with Resolved and Chronic marked and the ICD-10 codes.</li>
+    <li><strong>Hospital course</strong> by problem, as dated lines, one per day, built from each day's note.</li>
+    <li><strong>Consultations</strong> with the physician's name and date, <strong>procedures</strong>, and <strong>pertinent results</strong>.</li>
+    <li><strong>Vitals, exam, diet, activity and disposition</strong> from the discharge-day progress note, when that note is dated the discharge date. A line under the heading says they were copied; edit only what changed. <strong>Use the note's vitals and exam</strong> puts the note's version back.</li>
+    <li><strong>Most recent labs</strong>, code status and the contact.</li>
+    <li><strong>Pending results</strong>: cultures the last note still lists as pending or preliminary.</li>
+  </ul>
+
+  <h3 class="subheading">Still needed</h3>
+  <p class="body-text">
+    The box at the top lists what is missing: principal diagnosis, condition, disposition, undecided medications,
+    who follows each pending result, follow-up, who gets a copy, and minutes. It turns green when nothing is missing.
+    If you copy the summary before then, the gaps are written out in capitals ("NOT CHOSEN", "UNDECIDED",
+    "NOT ASSIGNED") so they cannot be missed in the chart.
+  </p>
+
+  <h3 class="subheading">Discharge-day dictation</h3>
+  <p class="body-text">
+    Tap <strong>Dictate or type</strong> and say, in any order, the things on the list shown there:
+  </p>
+  <ul class="body-list">
+    <li>Vitals and exam, only if they differ from today's progress note.</li>
+    <li>Condition and where the patient is going.</li>
+    <li>Each medication decision: "resume lisinopril 20 daily in one week", "stop aspirin", "cefpodoxime 200 twice daily through 12/11".</li>
+    <li>Results still pending and who follows each one.</li>
+    <li>Follow-up: with whom, when, for what.</li>
+    <li>Who gets a copy: "copy to Dr. Santos, primary care, and Dr. Reyes, cardiology".</li>
+    <li>Minutes spent on the discharge.</li>
+  </ul>
+  <p class="body-text">
+    Your words fill the fields below. Anything you do not mention is left as it is, and every field can also be typed.
+  </p>
+
+  <h3 class="subheading">Principal diagnosis</h3>
+  <p class="body-text">
+    Tap the condition that, after study, was chiefly responsible for the admission. The rest are listed as secondary.
+    DCNote does not choose it for you.
+  </p>
+
+  <div class="manual-phones">
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-meds.png" alt="Discharge medications compared with home medications"></div>
+      <div class="manual-phone-caption">Medications vs. home</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-pending.png" alt="Pending results, follow-up and patient instructions"></div>
+      <div class="manual-phone-caption">Pending and follow-up</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-forward.png" alt="Forward to the PCP and outpatient consultants"></div>
+      <div class="manual-phone-caption">Forward to PCP</div>
+    </div>
+  </div>
+
+  <h3 class="subheading">Discharge medications, compared with home</h3>
+  <p class="body-text">
+    The list starts from the home medications read from the H&amp;P and the hospital medication list in the last note.
+    Each row has a decision:
+  </p>
+  <ul class="body-list">
+    <li><strong>Continue</strong>: a home medication, unchanged.</li>
+    <li><strong>Resume</strong>: a home medication held in hospital, to restart; put the date or condition in the note line.</li>
+    <li><strong>New</strong>: started in hospital and going home with the patient.</li>
+    <li><strong>Changed</strong>: a home medication at a new dose; the home dose is shown beneath.</li>
+    <li><strong>Stop</strong>: a home medication the patient should no longer take.</li>
+    <li><strong>Decide…</strong> (amber): nothing is decided for you. A held medication, a home medication the stay never mentions, an IV or sliding-scale drug, and an antibiotic without a confirmed stop date all wait for your decision.</li>
+  </ul>
+  <p class="body-text">
+    Choosing a decision clears the question in the note line; type the reason or stop date there if you want it in
+    the summary. <strong>×</strong> removes a row, <strong>+ Add medication</strong> adds one, and
+    <strong>Rebuild from record</strong> discards your decisions and starts the list again. If no home medication
+    list was read from the H&amp;P, the page says so and shows the hospital medications for you to mark.
+    The EHR's medication reconciliation remains the record of truth.
+  </p>
+
+  <h3 class="subheading">Pending results and follow-up</h3>
+  <p class="body-text">
+    Each pending result has a field for who follows it up; an empty one is outlined in amber. Follow-up lines are free
+    text ("Primary care, within 7 days, BMP"). Physician names you dictate are put back on the device, because names
+    are removed before any text goes to the AI.
+  </p>
+
+  <h3 class="subheading">Patient instructions</h3>
+  <p class="body-text">
+    A plain-language sheet is written from the fields above: why the patient was in hospital, new, changed, restarted
+    and stopped medicines, the antibiotic end date, follow-up, pending tests, diet and activity, and when to call or
+    return, with warning signs matched to the patient's problems. It updates as you fill in the page. Once you edit
+    the text it stops updating. <strong>Copy instructions</strong> copies it by itself.
+  </p>
+
+  <h3 class="subheading">Forward to PCP and outpatient consultants</h3>
+  <ul class="body-list">
+    <li><strong>Recipients:</strong> a row for each, with role, name or clinic, and fax, phone or secure message. They can be typed, dictated ("copy to…"), or added with one tap from the services that consulted during the stay. A primary care physician named anywhere in the dictation is added as well.</li>
+    <li><strong>Note to the PCP and consultants:</strong> a one-page hand-over written from the page: stay dates and principal diagnosis, other problems, procedures, key results, medication changes, and a "Needs your attention" list of pending results with who follows them, medications to resume, and follow-up. Edit it freely; <strong>Reset to automatic</strong> brings the automatic text back.</li>
+    <li>Nothing is sent from the app. <strong>Copy note</strong> copies the text for the message, fax or referral your hospital uses. Recipients are also listed under "Copies to" in the summary. For now recipients are entered by hand; they will come from the EHR when integration is available.</li>
+  </ul>
+
+  <h3 class="subheading">Starting early</h3>
+  <p class="body-text">
+    A summary started before the discharge day keeps up with later notes. Each time you open the page:
+  </p>
+  <ul class="body-list">
+    <li>a medication or pending result that appears in a later note is added and marked <strong>Added from a later note</strong>;</li>
+    <li>a row you have not touched follows the record and is marked <strong>Updated from a later note</strong>;</li>
+    <li>a row you already decided is kept, with a line saying what the latest note now says;</li>
+    <li>a medication that has left the list is marked for you to keep or remove;</li>
+    <li>a row you removed stays removed.</li>
+  </ul>
+
+  <h3 class="subheading">Saving</h3>
+  <p class="body-text">
+    There is no Save button. Every change is saved on the device as you make it, and the line under the title shows
+    the time of the last save. If a save fails, a red line says so; copy the summary before leaving the page.
+  </p>
+
+  <h3 class="subheading">Finishing</h3>
+  <ul class="body-list">
+    <li><strong>Minutes</strong> spent on the discharge set the suggested CPT code: 99238 for 30 minutes or less, 99239 for more.</li>
+    <li><strong>Copy discharge summary</strong> copies the whole summary in order: dates, final diagnoses, hospital course, consultations, procedures, results, condition at discharge, labs, medications compared with home, pending results, follow-up, patient instructions, copies to, and time.</li>
+    <li><strong>Mark patient discharged</strong> moves the patient to the Discharged group and starts the 48-hour countdown to deleting the notes. DCNote has no Export to EHR button yet; paste the copied text.</li>
+  </ul>
+
+  <div class="manual-phones">
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-death.png" alt="Death summary: time of death, pronounced by, family notified"></div>
+      <div class="manual-phone-caption">Death summary</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="dc-cert.png" alt="Cause of death in death certificate fields"></div>
+      <div class="manual-phone-caption">Cause of death</div>
+    </div>
+  </div>
+
+  <h3 class="subheading">Death summary</h3>
+  <p class="body-text">
+    Choose <strong>Deceased</strong> as the disposition and the page becomes a death summary. Medications, follow-up,
+    patient instructions, diet and activity are left out. In their place are the time of death, who pronounced, who in
+    the family was notified, and the cause of death in the layout of the US Standard Certificate of Death, so the
+    certificate can be completed from it:
+  </p>
+  <ul class="body-list">
+    <li><strong>Part I, lines a to d:</strong> line a is the immediate cause; each line below is what the line above was due to, with the interval from onset to death. The lowest line you fill is the underlying cause.</li>
+    <li><strong>Part II:</strong> other significant conditions that contributed but are not in that chain.</li>
+    <li><strong>Manner of death</strong>, whether the <strong>medical examiner or coroner</strong> was contacted, whether an <strong>autopsy</strong> is being performed, whether <strong>tobacco use</strong> contributed, and <strong>pregnancy status</strong> for a female patient.</li>
+  </ul>
+  <p class="body-text">
+    You choose the cause; nothing is filled in for you. The page warns when the only cause given is a mechanism such
+    as cardiac arrest, when a line is skipped, when an abbreviation is used, and when a death that is not natural has
+    not been reported to the medical examiner. The note to the PCP becomes a notice of the death. Check the fields
+    against your state's certificate; forms differ in detail. These fields are typed, not dictated, except the time of
+    death ("time of death 0315").
   </p>
 </section>
 
@@ -1188,6 +1402,10 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     of protected health information: names, dates, addresses, phone numbers, MRNs, and so on.
   </p>
   <p class="body-text">
+    Names are recognised when they are capitalised, or when they follow Dr., Mr., Mrs. or Ms. A name typed in lower
+    case after a word such as "doctor" or "wife" may not be removed, so capitalise names or leave them out.
+    MRN, the nurse, the contact, consultant and recipient names, and "pronounced by" are read and kept on the device
+    and are not sent to the AI.
     Automated de-identification is best-effort on free-text — you remain responsible for verifying.
     The de-identification report is visible on each note after generation.
   </p>
@@ -1252,6 +1470,17 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <p class="body-text">
     Antimicrobials, current meds, discharge goals and Check First arrive after the note itself. If one never appears,
     reload the page and tap <strong>Load it</strong> in the notice that appears.
+  </p>
+
+  <h3 class="subheading">ProgNote says "Reload first"</h3>
+  <p class="body-text">
+    The tab is on an older version. Tap <strong>Reload</strong>; what you typed on the Round page is kept. Then generate again.
+  </p>
+
+  <h3 class="subheading">DCNote: "No home medication list on record"</h3>
+  <p class="body-text">
+    The list is read from the H&amp;P when a progress note is generated. If the H&amp;P was not attached, or has no
+    home medication section, there is nothing to compare with. Mark each medication yourself against the EHR's home medication list.
   </p>
 
   <h3 class="subheading">App shows a blank or error page</h3>
