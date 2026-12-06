@@ -213,7 +213,7 @@ footer a:hover { text-decoration: underline; }
 
 <div class="privacy-header">
   <h1>Privacy Policy</h1>
-  <p class="effective">Effective date: December 1, 2026</p>
+  <p class="effective">Effective date: December 5, 2026</p>
 </div>
 
 <p>AdmitNote is a clinical documentation platform operated by Jose Gude MD, MBI ("AdmitNote," "we," "us"). This Privacy Policy describes what data we collect, what we don't collect, how we handle patient information, and what third-party services are involved.</p>
@@ -246,15 +246,17 @@ footer a:hover { text-decoration: underline; }
 <p>Notes are stored in your browser's IndexedDB on the device where you created them. They are never uploaded to AdmitNote's servers as plaintext.</p>
 <p>Cross-device handoff uses end-to-end encryption (AES-256-GCM with an ECDH key exchange). The encrypted ciphertext passes through our relay server for up to 15 minutes, during which we cannot read its contents. After pickup or expiration, it is deleted.</p>
 <p>Auto-delete removes unlocked notes after 48 hours. Locked notes persist until you manually delete them. Clearing your browser data erases all local notes.</p>
+<p>If you choose to enter them, a medical record number, the name and phone extension of the patient's nurse, and the name and phone number of a contact person are stored with the patient on your device only. They follow the same 48-hour auto-delete, are not uploaded to our servers, and are not sent to the AI.</p>
 
 <h2 class="section-title">5. PHI De-identification</h2>
 <p>Before any text is sent to the AI (Whisper transcription, Claude note structuring, assessment and plan generation), AdmitNote applies <strong>HIPAA Safe Harbor de-identification</strong> (45 CFR &sect; 164.514(b)(2)) to strip all 18 categories of protected health information: names, geographic data smaller than a state, dates (except year), phone numbers, fax numbers, email addresses, Social Security numbers, medical record numbers, health plan beneficiary numbers, account numbers, certificate/license numbers, vehicle identifiers and serial numbers, device identifiers and serial numbers, web URLs, IP addresses, biometric identifiers, full-face photographs, and any other unique identifying number.</p>
 <p>Automated de-identification is best-effort on free-text. You remain responsible for verifying that no PHI passes through. A de-identification report showing what was removed is visible on each note.</p>
 
 <h2 class="section-title">6. EHR Data (SMART on FHIR)</h2>
-<p>When you connect AdmitNote to your EHR, it reads patient data through the FHIR R4 API (SMART on FHIR, OAuth 2.0 authorization code flow). This data is used in a single request to generate the note and is then discarded.</p>
+<p>When you connect AdmitNote to your EHR, it reads patient data from the chart through the FHIR R4 API (SMART on FHIR, OAuth 2.0 authorization code flow). This data is used in a single request to generate the note and is then discarded.</p>
 <ul>
-  <li>The integration is <strong>read-only</strong> &mdash; six FHIR resource types, zero write operations</li>
+  <li><strong>What it reads from the chart:</strong> demographics, problem list, medications, allergies, labs, vitals and the current encounter</li>
+  <li><strong>What it writes to the chart:</strong> one thing only &mdash; the finished clinical note, and only when you tap <strong>Export to EHR</strong>. The note is filed as a document (FHIR DocumentReference). AdmitNote never creates or changes orders, medications, problems, allergies or any other chart data</li>
   <li>OAuth access tokens are held in memory only, never persisted to disk, localStorage, or cookies on the client</li>
   <li>The OAuth client secret remains server-side (Vercel serverless functions) and is never exposed to the browser</li>
   <li>EHR data is not stored, logged, or cached on any AdmitNote server</li>
