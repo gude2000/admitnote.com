@@ -245,7 +245,7 @@ footer a:hover { text-decoration: underline; }
 <h2 class="section-title">4. Where Your Notes Live</h2>
 <p>Notes are stored in your browser's IndexedDB on the device where you created them. They are never uploaded to AdmitNote's servers as plaintext.</p>
 <p>Cross-device handoff uses end-to-end encryption (AES-256-GCM with an ECDH key exchange). The encrypted ciphertext passes through our relay server for up to 15 minutes, during which we cannot read its contents. After pickup or expiration, it is deleted.</p>
-<p>Auto-delete removes unlocked notes after 48 hours. Locked notes persist until you manually delete them. Clearing your browser data erases all local notes.</p>
+<p>In AdmitNote, auto-delete removes unlocked notes after 48 hours. In ProgNote, a patient's notes are kept for the length of the hospital stay so the discharge summary can be written from them; they are deleted 48 hours after you mark the patient discharged, or after 14 days with no activity. Locked notes persist until you manually delete them. Clearing your browser data erases all local notes.</p>
 <p>If you choose to enter them, a medical record number, the name and phone extension of the patient's nurse, and the name and phone number of a contact person are stored with the patient on your device only. They follow the same 48-hour auto-delete, are not uploaded to our servers, and are not sent to the AI.</p>
 
 <h2 class="section-title">5. PHI De-identification</h2>
@@ -279,7 +279,7 @@ footer a:hover { text-decoration: underline; }
 
 <h2 class="section-title">8. Data Retention and Deletion</h2>
 <ul>
-  <li><strong>Notes:</strong> stored on your device only. Auto-deleted after 48 hours unless locked. No server-side copies.</li>
+  <li><strong>Notes:</strong> stored on your device only. Auto-deleted unless locked: after 48 hours in AdmitNote; in ProgNote, 48 hours after the patient is marked discharged or after 14 days with no activity. No server-side copies.</li>
   <li><strong>Audio:</strong> not retained after transcription. The audio is sent to Whisper, the transcript is returned, and the audio is discarded.</li>
   <li><strong>EHR data:</strong> used in a single API call and discarded. Not stored or cached.</li>
   <li><strong>Account data:</strong> your email and subscription status are retained as long as your account exists. If your account is dormant (no sign-in for 12 months), we retain your data for an additional 12 months before automatic deletion, unless you request earlier deletion.</li>

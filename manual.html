@@ -753,7 +753,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     <li><strong>Arrows:</strong> move a patient up or down, for example to round by acuity. <strong>Reset</strong> returns to newest first.</li>
     <li><strong>Tap a patient</strong> to open the latest note. A patient with no note yet opens the Round page.</li>
     <li><strong>RN:</strong> the nurse's name and phone or extension. A full number is a one-tap call link. The line shows when it was entered and turns amber after 12 hours, since assignments change each shift.</li>
-    <li><strong>Discharged:</strong> moves the patient into a collapsed group at the bottom. It can be undone.</li>
+    <li><strong>Discharged:</strong> moves the patient into a collapsed group at the bottom and starts the 48-hour countdown to deleting that patient's notes. It can be undone before then.</li>
   </ul>
 
   <h3 class="subheading">The first note (Round page)</h3>
@@ -863,6 +863,14 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     and an empty box is not an all-clear.
   </p>
 
+  <h3 class="subheading">Hospital course so far</h3>
+  <p class="body-text">
+    Each day's note adds a line per problem to a running hospital course, and picks up consultations and procedures
+    from your dictation ("Nephrology saw him this morning, Dr. Okafor", "paracentesis done yesterday, 5 liters removed").
+    The collapsed <strong>Hospital course so far</strong> card near the bottom of the note shows the stay to date.
+    It is the starting point for the discharge summary and is not copied, exported or printed with the daily note.
+  </p>
+
   <h3 class="subheading">Administrative, Copy and Settings</h3>
   <ul class="body-list">
     <li><strong>Administrative</strong>, at the bottom, holds the ICD-10 codes and the suggested follow-up CPT code (99231 to 99233). Codes are not printed next to each diagnosis.</li>
@@ -948,7 +956,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <h2 class="section-title">Where your notes live</h2>
   <p class="section-desc">
     In AdmitNote, all saved notes appear on the main <strong>Notes</strong> tab, sorted by most recent activity first.
-    ProgNote lists patients instead (Section 3). The 48-hour rule and the lock below apply to both apps.
+    ProgNote lists patients instead (Section 3) and keeps their notes through the stay; the rules for each app are below.
   </p>
 
   <div class="manual-phones">
@@ -958,22 +966,26 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     </div>
   </div>
 
-  <h3 class="subheading">48-hour HIPAA auto-delete</h3>
+  <h3 class="subheading">Auto-delete</h3>
   <p class="body-text">
-    Unlocked notes older than 48 hours are automatically removed. This is a hygiene feature — patient data
+    <strong>AdmitNote:</strong> unlocked notes older than 48 hours are automatically removed.
+    <strong>ProgNote:</strong> a patient's notes are kept for the whole hospital stay, so the discharge summary
+    can draw on every day. They are removed 48 hours after you mark the patient <strong>Discharged</strong>, or
+    after 14 days with no activity. The Discharged group shows the date and time each patient's notes will go;
+    <strong>Back to list</strong> cancels it. This is a hygiene feature — patient data
     shouldn't accumulate on a personal device indefinitely. The cleanup runs every time you open the app.
   </p>
 
   <h3 class="subheading">Locking a note</h3>
   <p class="body-text">
-    Tap <strong>Lock</strong> on any note you want to keep longer. Locked notes are exempt from the 48-hour
+    Tap <strong>Lock</strong> on any note you want to keep longer. Locked notes are exempt from the
     cleanup and stay until you explicitly delete or unlock them.
   </p>
 
   <h3 class="subheading">Search + manual cleanup</h3>
   <ul class="body-list">
     <li>Search the list by patient initials, chief complaint, or note content</li>
-    <li>Settings → <strong>Storage</strong> → <strong>Run 48-hr cleanup now</strong> to force cleanup immediately</li>
+    <li>Settings → <strong>Storage</strong> → <strong>Run cleanup now</strong> to force cleanup immediately</li>
     <li>Settings → <strong>Storage</strong> → <strong>Delete all notes</strong> to wipe everything on the current device</li>
   </ul>
 </section>
