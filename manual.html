@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AdmitNote Web — User Manual</title>
-<meta name="description" content="Complete guide to the AdmitNote web app: sign-in, creating notes, cross-device handoff, pricing, privacy, and troubleshooting.">
+<title>HospitalNotes User Manual: AdmitNote, ProgNote, DCNote</title>
+<meta name="description" content="User manual for HospitalNotes: AdmitNote for the admission H&amp;P, ProgNote for daily progress notes, and DCNote (planned) for the discharge summary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -472,16 +472,17 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 <nav>
   <a href="index.html" class="nav-logo">
     <div class="nav-logo-icon">📋</div>
-    AdmitNote
+    HospitalNotes
   </a>
   <ul class="nav-links">
     <li><a href="#signin">Sign-in</a></li>
-    <li><a href="#note">Notes</a></li>
+    <li><a href="#note">AdmitNote</a></li>
+    <li><a href="#prognote">ProgNote</a></li>
+    <li><a href="#dcnote">DCNote</a></li>
     <li><a href="#handoff">Handoff</a></li>
     <li><a href="#epic">EHR</a></li>
     <li><a href="#scores">Scores</a></li>
     <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#privacy">Privacy</a></li>
     <li><a href="#troubleshooting">Troubleshoot</a></li>
     <li><a href="privacy.html">Privacy</a></li>
     <li><a href="tos.html">Terms</a></li>
@@ -491,23 +492,26 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- HERO -->
 <div class="hero">
-  <h1>AdmitNote<br><em>User Manual</em></h1>
+  <h1>HospitalNotes<br><em>User Manual</em></h1>
   <p>
-    Everything you need to use AdmitNote day to day — sign-in, creating notes,
-    cross-device handoff, pricing, privacy, troubleshooting. The same guide
-    applies whether you're using the web app or the iOS app (they're the
-    same interface).
+    HospitalNotes is the name for three apps that follow one patient through a hospital stay.
+    <strong>AdmitNote</strong> writes the admission H&amp;P. <strong>ProgNote</strong> writes the daily
+    progress note, starting from that H&amp;P. <strong>DCNote</strong>, not yet released, will write the
+    discharge summary from both. This manual covers each app in turn, then what they share:
+    handoff, EHR integration, pricing, privacy and troubleshooting.
   </p>
   <div class="toc">
     <a href="#signin">1. Getting started</a>
-    <a href="#note">2. Creating a note</a>
-    <a href="#handoff">3. Cross-device handoff</a>
-    <a href="#noteslist">4. Notes list</a>
-    <a href="#epic">5. EHR integration</a>
-    <a href="#scores">6. Clinical scores</a>
-    <a href="#pricing">7. Free vs. Pro</a>
-    <a href="#privacy">8. Privacy</a>
-    <a href="#troubleshooting">9. Troubleshooting</a>
+    <a href="#note">2. AdmitNote: the H&amp;P</a>
+    <a href="#prognote">3. ProgNote: daily notes</a>
+    <a href="#dcnote">4. DCNote: discharge</a>
+    <a href="#handoff">5. Cross-device handoff</a>
+    <a href="#noteslist">6. Notes list</a>
+    <a href="#epic">7. EHR integration</a>
+    <a href="#scores">8. Clinical scores</a>
+    <a href="#pricing">9. Free vs. Pro</a>
+    <a href="#privacy">10. Privacy</a>
+    <a href="#troubleshooting">11. Troubleshooting</a>
   </div>
 </div>
 
@@ -516,8 +520,9 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <span class="section-label">// 1. Getting started</span>
   <h2 class="section-title">Signing in</h2>
   <p class="section-desc">
-    Your AdmitNote account is your email — no password. We email you a one-time
-    sign-in link that expires in 1 hour.
+    Your account is your email — no password. We email you a one-time
+    sign-in link that expires in 1 hour. AdmitNote and ProgNote are separate web apps today:
+    sign in to each one with the same email.
   </p>
 
   <div class="manual-phones">
@@ -533,7 +538,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
   <h3 class="subheading">First-time sign-in</h3>
   <ul class="step-list">
-    <li><div class="step-num">1</div><div class="step-text">Open <code>admitnote-web.vercel.app</code> (or <code>app.admitnote.com</code> once the custom subdomain is set up).</div></li>
+    <li><div class="step-num">1</div><div class="step-text">Open <code>admitnote-web.vercel.app</code> for AdmitNote, or <code>prognote-web-o67d.vercel.app</code> for ProgNote.</div></li>
     <li><div class="step-num">2</div><div class="step-text"><strong>Accept the terms</strong> — check both boxes (licensed healthcare professional + read terms), tap <strong>Continue</strong>.</div></li>
     <li><div class="step-num">3</div><div class="step-text"><strong>Enter your email</strong> and tap <strong>Send magic link</strong>.</div></li>
     <li><div class="step-num">4</div><div class="step-text"><strong>Check that email inbox</strong> and click the link inside.</div></li>
@@ -552,8 +557,16 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <h3 class="subheading">Using both phone and desktop</h3>
   <p class="body-text">
     Sign in on each device separately — with the <strong>same email</strong>. Each device gets its own session;
-    both share the same account, which is what enables the cross-device handoff feature (Section 3).
+    both share the same account, which is what enables the cross-device handoff feature (Section 5).
   </p>
+
+  <div class="callout info">
+    <div class="callout-title">ℹ Use one browser for both apps</div>
+    <div class="callout-desc">
+      Notes are stored in the browser you wrote them in. To send an H&amp;P from AdmitNote to ProgNote,
+      open both apps in the same browser on the same device.
+    </div>
+  </div>
 
   <h3 class="subheading">Add to Home Screen on iPhone</h3>
   <p class="body-text">For one-tap launch from your home screen:</p>
@@ -567,7 +580,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 2: CREATING A NOTE ── -->
 <section class="manual-section reveal" id="note">
-  <span class="section-label">// 2. Creating a note</span>
+  <span class="section-label">// 2. AdmitNote: the admission H&amp;P</span>
   <h2 class="section-title">From encounter to structured H&amp;P</h2>
   <p class="section-desc">
     Every note starts with two fields: <strong>patient initials</strong> and <strong>chief complaint</strong>.
@@ -593,6 +606,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <ul class="body-list">
     <li><strong>Initials:</strong> 2-4 letters (JG, RC, AB). Used as the note's title. If you typo the initials, <strong>click the title on the note detail page to edit inline</strong> — no need to delete.</li>
     <li><strong>Chief complaint:</strong> 1-5 words (chest pain, SOB, fall). Keep it short — expansion comes from the transcript.</li>
+    <li><strong>MRN (optional):</strong> tells apart two patients with the same initials. You can type it, or say it in the dictation ("MRN 4471902") and it is moved to the field. The MRN stays on your device and is not sent to the AI.</li>
   </ul>
 
   <h3 class="subheading">Record mode</h3>
@@ -648,6 +662,26 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     </div>
   </div>
 
+  <h3 class="subheading">Hide a plan item you don't want</h3>
+  <p class="body-text">
+    Each line of the plan has a <strong>−</strong> button. Tap it and the line disappears from the note.
+    A reminder under the plan shows how many items are hidden ("2 hidden items — not copied or exported. Show"),
+    so nothing is lost by accident; tap <strong>Show</strong> to bring one back. Hidden items are left out of
+    Copy and of any export.
+  </p>
+
+  <h3 class="subheading">Send to ProgNote</h3>
+  <p class="body-text">
+    When the H&amp;P is finished, <strong>Send to ProgNote</strong> opens ProgNote in a new tab with the H&amp;P,
+    the initials, the MRN and the admission date already filled in. The first progress note builds its
+    problem list from that H&amp;P.
+  </p>
+  <ul class="body-list">
+    <li>Both apps must be open in the same browser, and you must be signed in to ProgNote.</li>
+    <li>If the browser blocks the new tab, the H&amp;P is also placed on your clipboard. Open ProgNote, go to <strong>Round</strong>, and paste it into the Admission H&amp;P box.</li>
+    <li>DCNote will be started the same way from the last progress note.</li>
+  </ul>
+
   <h3 class="subheading">Copy sections straight to your EHR</h3>
   <p class="body-text">
     Every section of the structured note — HPI, ROS, PMH, Medications, Allergies, Physical Exam,
@@ -680,9 +714,179 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   </div>
 </section>
 
+<!-- ── SECTION 3: PROGNOTE ── -->
+<section class="manual-section reveal" id="prognote">
+  <span class="section-label">// 3. ProgNote: daily progress notes</span>
+  <h2 class="section-title">One patient list, one note a day</h2>
+  <p class="section-desc">
+    ProgNote opens on your patient list. Pick a patient to see the latest note, or start today's note
+    already filled in from yesterday's. You dictate what changed; the note keeps the rest.
+    All patients shown in this section are invented.
+  </p>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ ProgNote is in testing</div>
+    <div class="callout-desc">
+      ProgNote is new and still being tested. Read every note before it goes in the chart, and
+      check medication, antibiotic and culture details against the EHR.
+    </div>
+  </div>
+
+  <div class="manual-phones">
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-patients.png" alt="ProgNote patient list"></div>
+      <div class="manual-phone-caption">Patient list</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-round.png" alt="Round page for a new patient"></div>
+      <div class="manual-phone-caption">Round page</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-header.png" alt="Progress note header and Check First"></div>
+      <div class="manual-phone-caption">Note header</div>
+    </div>
+  </div>
+
+  <h3 class="subheading">The patient list</h3>
+  <ul class="body-list">
+    <li><strong>Add new patient:</strong> enter initials and, if you like, the MRN. The new patient goes to the top.</li>
+    <li><strong>Arrows:</strong> move a patient up or down, for example to round by acuity. <strong>Reset</strong> returns to newest first.</li>
+    <li><strong>Tap a patient</strong> to open the latest note. A patient with no note yet opens the Round page.</li>
+    <li><strong>RN:</strong> the nurse's name and phone or extension. A full number is a one-tap call link. The line shows when it was entered and turns amber after 12 hours, since assignments change each shift.</li>
+    <li><strong>Discharged:</strong> moves the patient into a collapsed group at the bottom. It can be undone.</li>
+  </ul>
+
+  <h3 class="subheading">The first note (Round page)</h3>
+  <ul class="step-list">
+    <li><div class="step-num">1</div><div class="step-text">Fill in <strong>initials</strong> and <strong>reason for admission</strong>. MRN is optional.</div></li>
+    <li><div class="step-num">2</div><div class="step-text">Check the <strong>admission date</strong>. The admission date is Hospital Day 1 and the day number follows from it, so antibiotic and medication day counts stay consistent.</div></li>
+    <li><div class="step-num">3</div><div class="step-text">If the H&amp;P came from AdmitNote it is already attached. Otherwise open <strong>Admission H&amp;P</strong> and paste it, or leave it empty and dictate the problems.</div></li>
+    <li><div class="step-num">4</div><div class="step-text">Tap <strong>Record rounds</strong> and dictate, or choose <strong>Paste dictation</strong>. Say what you would say on rounds: overnight events, vitals, exam, labs, cultures, and your plan.</div></li>
+    <li><div class="step-num">5</div><div class="step-text">The note is usually ready in one to two minutes. Antimicrobials, current meds, discharge goals and Check First are written in a second pass and appear shortly after.</div></li>
+  </ul>
+
+  <h3 class="subheading">The next day: New note</h3>
+  <p class="body-text">
+    Open yesterday's note and tap <strong>New note</strong>. Today's note is created at once with the problem
+    list, plan, medications, antimicrobial courses, allergies, code status and discharge goals carried forward.
+    Subjective and exam start empty. Vitals, labs and cultures still show yesterday's values, and a banner says so,
+    until you tap <strong>+ Add More Info</strong>, dictate today's findings, and tap <strong>Regenerate Note</strong>.
+  </p>
+
+  <h3 class="subheading">Add More Info and Regenerate</h3>
+  <p class="body-text">
+    Works as in AdmitNote. <strong>+ Add More Info</strong> takes a recording or typed text; <strong>Regenerate Note</strong>
+    folds it in. On the same day, regeneration changes only what your new dictation touches. Orders you did not mention
+    are left word for word.
+  </p>
+
+  <div class="manual-phones">
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-ap.png" alt="Assessment and plan with problem status"></div>
+      <div class="manual-phone-caption">Assessment &amp; Plan</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-addmore.png" alt="Add More Info"></div>
+      <div class="manual-phone-caption">Add More Info</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-versions.png" alt="An earlier version of the note"></div>
+      <div class="manual-phone-caption">Earlier versions</div>
+    </div>
+  </div>
+
+  <h3 class="subheading">Assessment &amp; Plan</h3>
+  <ul class="body-list">
+    <li><strong>A / R / C:</strong> each problem is Active, Resolved or Chronic. Tap the letter to change it. A resolved problem shows the hospital day and date it resolved.</li>
+    <li><strong>Linked conditions stay together</strong> ("Acute hypoxemic respiratory failure due to pneumonia") with both ICD-10 codes kept for billing. If one part resolves, the first plan line says so.</li>
+    <li><strong>−</strong> hides a plan item, with the same hidden-items reminder as AdmitNote.</li>
+    <li><strong>Remove from note</strong>, in the A/R/C menu, takes out a problem that does not belong, such as a duplicate.</li>
+    <li><strong>General</strong> holds DVT prophylaxis, diet, activity, code status and anticipated discharge. These carry forward each day until you change them.</li>
+    <li>There is no differential diagnosis in a progress note. That stays in the H&amp;P.</li>
+    <li>Dates are written as dates (12/6/26), never "today" or "yesterday", so a line carried into tomorrow's note still reads correctly.</li>
+  </ul>
+
+  <h3 class="subheading">Header: MRN, RN, contact, allergies</h3>
+  <ul class="body-list">
+    <li><strong>RN</strong> and <strong>Contact</strong> (name, relation, phone) can be typed or dictated: "Patient's RN is Joy at extension 4336", "His daughter Ana is his DPOA, phone 208-555-0142". Both stay on your device and are not part of the note.</li>
+    <li><strong>Allergies</strong> are carried forward every day. If none are on record the line reads "not documented" in amber.</li>
+    <li><strong>Last edited</strong> shows the time of your last change. After a regeneration, the dropdown beside it opens earlier versions, read-only.</li>
+  </ul>
+
+  <div class="manual-phones">
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-labs.png" alt="Intake and output, current meds, exam and lab trends"></div>
+      <div class="manual-phone-caption">Labs with trends</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-micro.png" alt="Culture sensitivities with current antibiotics"></div>
+      <div class="manual-phone-caption">Sensitivities</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-abx.png" alt="Antimicrobial course tracker"></div>
+      <div class="manual-phone-caption">Antimicrobial days</div>
+    </div>
+  </div>
+
+  <h3 class="subheading">Objective data</h3>
+  <ul class="body-list">
+    <li><strong>Labs</strong> show today's value with the earlier ones: "Creatinine 1.4 (12/5/26: 1.3, admission 1.5, baseline 0.9)".</li>
+    <li><strong>Intake / Output:</strong> the <strong>Sources</strong> button lists what you dictated: PO, IV fluids, urine, stool, last bowel movement.</li>
+    <li><strong>Current meds</strong> is collapsed by default. Open it for a quick review without leaving the note.</li>
+    <li><strong>Microbiology:</strong> each culture shows the date it was collected. <strong>Sensitivities</strong> opens the drug-by-drug results with the patient's current antibiotics on top, and a red alert if the organism is resistant to one of them.</li>
+    <li><strong>Antimicrobials:</strong> day of therapy, planned duration and last day for each course. A suggested duration is only a suggestion until you accept or edit it. The switch from IV to oral is your decision.</li>
+  </ul>
+
+  <div class="manual-phones">
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-goals.png" alt="Discharge goals checklist"></div>
+      <div class="manual-phone-caption">Discharge goals</div>
+    </div>
+    <div class="manual-phone">
+      <div class="manual-phone-frame"><img src="pn-admin.png" alt="ICD-10 and CPT codes in the Administrative section"></div>
+      <div class="manual-phone-caption">Administrative</div>
+    </div>
+  </div>
+
+  <h3 class="subheading">Discharge goals</h3>
+  <p class="body-text">
+    A checklist tied to the active problems: afebrile for 24 to 48 hours, on oral antibiotics, creatinine at baseline,
+    safe disposition. Each goal shows the evidence for its status. A goal with no data today is marked with a question
+    mark, not carried over as met. You can tick a goal yourself.
+  </p>
+
+  <h3 class="subheading">Check First</h3>
+  <p class="body-text">
+    A box at the top of the note listing things to look at before you round: abnormal vitals, critical labs,
+    positive cultures, an antibiotic the organism is resistant to, a course past its planned last day. Clear each
+    alert with the × once handled. Check First is decision support only. It is never copied, exported or printed,
+    and an empty box is not an all-clear.
+  </p>
+
+  <h3 class="subheading">Administrative, Copy and Settings</h3>
+  <ul class="body-list">
+    <li><strong>Administrative</strong>, at the bottom, holds the ICD-10 codes and the suggested follow-up CPT code (99231 to 99233). Codes are not printed next to each diagnosis.</li>
+    <li><strong>Copy</strong> copies the whole note in the order shown (APSO or SOAP), without hidden items, removed problems or Check First.</li>
+    <li><strong>Settings → Note sections</strong> switches the optional sections on or off. Check First suggestions ("Consider…") and the guidelines list are off by default to keep the note short and fast.</li>
+    <li><strong>Delete this note</strong>, at the very bottom, removes that day's note only. The patient and the other days' notes stay.</li>
+  </ul>
+</section>
+
+<!-- ── SECTION 4: DCNOTE ── -->
+<section class="manual-section reveal" id="dcnote">
+  <span class="section-label">// 4. DCNote: the discharge summary</span>
+  <h2 class="section-title">Planned, not yet released</h2>
+  <p class="section-desc">
+    DCNote will be started from the last progress note. It will draw on the admission H&amp;P, each day's
+    problem list and its Active / Resolved / Chronic history, the antimicrobial courses, and the last vitals
+    and labs, to draft the hospital course, final diagnoses, discharge medications and follow-up plan.
+    This section will be filled in when DCNote is available.
+  </p>
+</section>
+
 <!-- ── SECTION 3: HANDOFF ── -->
 <section class="manual-section reveal" id="handoff">
-  <span class="section-label">// 3. Cross-device handoff</span>
+  <span class="section-label">// 5. Cross-device handoff</span>
   <h2 class="section-title">Move a note between your own devices</h2>
   <p class="section-desc">
     Switching between an ED workstation and a bedside phone? AdmitNote has two ways to move a note between
@@ -740,10 +944,11 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 4: NOTES LIST ── -->
 <section class="manual-section reveal" id="noteslist">
-  <span class="section-label">// 4. Notes list &amp; auto-delete</span>
+  <span class="section-label">// 6. Notes list &amp; auto-delete</span>
   <h2 class="section-title">Where your notes live</h2>
   <p class="section-desc">
-    All saved notes appear on the main <strong>Notes</strong> tab, sorted by most recent activity first.
+    In AdmitNote, all saved notes appear on the main <strong>Notes</strong> tab, sorted by most recent activity first.
+    ProgNote lists patients instead (Section 3). The 48-hour rule and the lock below apply to both apps.
   </p>
 
   <div class="manual-phones">
@@ -775,7 +980,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 5: EPIC EHR INTEGRATION ── -->
 <section class="manual-section reveal" id="epic">
-  <span class="section-label">// 5. EHR integration</span>
+  <span class="section-label">// 7. EHR integration</span>
   <h2 class="section-title">EHR Integration (Epic, Cerner, and more)</h2>
   <p class="section-desc">
     AdmitNote connects to your EHR via <strong>SMART on FHIR</strong>, pulling chart data
@@ -826,7 +1031,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 6: CLINICAL SCORES ── -->
 <section class="manual-section reveal" id="scores">
-  <span class="section-label">// 6. Clinical scores</span>
+  <span class="section-label">// 8. Clinical scores</span>
   <h2 class="section-title">Calculators & Pre-Op Evaluation</h2>
   <p class="section-desc">
     Access the calculator library via <strong>Clinical Scores</strong> in the top-right of the header.
@@ -860,7 +1065,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 6: FREE vs PRO ── -->
 <section class="manual-section reveal" id="pricing">
-  <span class="section-label">// 7. Free vs. Pro</span>
+  <span class="section-label">// 9. Free vs. Pro</span>
   <h2 class="section-title">Pricing</h2>
   <p class="section-desc">
     AdmitNote is free to start — 5 AI-structured notes per month. Upgrade to Pro for unlimited.
@@ -908,10 +1113,10 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 7: PRIVACY ── -->
 <section class="manual-section reveal" id="privacy">
-  <span class="section-label">// 8. Privacy &amp; where your notes live</span>
+  <span class="section-label">// 10. Privacy &amp; where your notes live</span>
   <h2 class="section-title">Different by design</h2>
   <p class="section-desc">
-    Most AI scribes store your full patient transcripts on their servers. <strong>AdmitNote doesn't.</strong>
+    Most AI scribes store your full patient transcripts on their servers. <strong>HospitalNotes doesn't.</strong>
     The architecture below is built around that promise.
   </p>
 
@@ -931,6 +1136,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     <li><strong>On your device only</strong>, in your browser's IndexedDB storage</li>
     <li>Never uploaded to our servers as plaintext</li>
     <li>Cross-device handoff uses end-to-end encryption — the server only sees opaque ciphertext for up to 15 minutes</li>
+    <li>The optional <strong>MRN</strong>, the <strong>RN</strong> line and the <strong>Contact</strong> line are stored on your device with the patient. A dictated MRN and the RN sentence are taken out of the text before any AI call, phone numbers are stripped by de-identification, and none of the three is included in the copied note. Do not use a full Social Security number as the MRN.</li>
   </ul>
 
   <h3 class="subheading">What our server does see</h3>
@@ -949,7 +1155,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
   <h3 class="subheading">PHI de-identification</h3>
   <p class="body-text">
-    Before any AI call (Whisper transcription, Claude structuring, A&amp;P generation), AdmitNote applies
+    Before any AI call (Whisper transcription, Claude structuring, A&amp;P generation), AdmitNote and ProgNote apply
     <strong>HIPAA Safe Harbor de-identification</strong> (45 CFR § 164.514(b)(2)) to strip all 18 categories
     of protected health information: names, dates, addresses, phone numbers, MRNs, and so on.
   </p>
@@ -968,7 +1174,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <div class="callout warn">
     <div class="callout-title">⚠ Not a substitute for physician judgment</div>
     <div class="callout-desc">
-      AdmitNote is clinical decision support. AI-generated content may contain errors, hallucinations, or outdated
+      AdmitNote and ProgNote are clinical decision support. AI-generated content may contain errors, hallucinations, or outdated
       recommendations. Verify independently before incorporating into patient care or the medical record.
     </div>
   </div>
@@ -976,7 +1182,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
 
 <!-- ── SECTION 8: TROUBLESHOOTING ── -->
 <section class="manual-section reveal" id="troubleshooting">
-  <span class="section-label">// 9. Troubleshooting</span>
+  <span class="section-label">// 11. Troubleshooting</span>
   <h2 class="section-title">When something's off</h2>
 
   <h3 class="subheading">Magic link didn't arrive</h3>
@@ -992,7 +1198,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     <li>iOS Safari: Settings → Safari → Camera → set to <strong>Ask</strong> or <strong>Allow</strong>. Reload and retry.</li>
     <li>Chrome/Edge: click the lock icon in the address bar → Site settings → Camera → <strong>Allow</strong></li>
     <li>Laptops sometimes have a physical privacy slider on the webcam — check the lens</li>
-    <li>If the PC has no usable camera, use the <strong>6-digit code</strong> method instead (Section 3)</li>
+    <li>If the PC has no usable camera, use the <strong>6-digit code</strong> method instead (Section 5)</li>
   </ul>
 
   <h3 class="subheading">"Handoff expired" or "Code not found"</h3>
@@ -1007,6 +1213,18 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     <li>Chrome: lock icon → Site settings → Microphone → <strong>Allow</strong></li>
     <li>If you originally denied permission, some browsers require manual re-enable per-site</li>
   </ul>
+
+  <h3 class="subheading">Send to ProgNote opened nothing</h3>
+  <ul class="body-list">
+    <li>The browser may have blocked the new tab. Allow pop-ups for AdmitNote, or open ProgNote yourself: the H&amp;P is on your clipboard, ready to paste into the Admission H&amp;P box on the Round page.</li>
+    <li>ProgNote must be open in the same browser, and you must be signed in to it.</li>
+  </ul>
+
+  <h3 class="subheading">ProgNote: a section is still loading</h3>
+  <p class="body-text">
+    Antimicrobials, current meds, discharge goals and Check First arrive after the note itself. If one never appears,
+    reload the page and tap <strong>Load it</strong> in the notice that appears.
+  </p>
 
   <h3 class="subheading">App shows a blank or error page</h3>
   <ul class="body-list">
@@ -1043,7 +1261,10 @@ footer a { color: var(--blue-bright); text-decoration:none; }
   <h2>Ready to try it?</h2>
   <p>Free to start — 5 AI-structured notes per month. Cross-device handoff, clinical scores, privacy-first — all included.</p>
   <a href="https://admitnote-web.vercel.app" class="launch-btn">
-    🌐 Launch AdmitNote Web →
+    🌐 Launch AdmitNote →
+  </a>
+  <a href="https://prognote-web-o67d.vercel.app" class="launch-btn" style="margin-left:12px;">
+    🌐 Launch ProgNote (testing) →
   </a>
 </section>
 
@@ -1056,7 +1277,7 @@ footer a { color: var(--blue-bright); text-decoration:none; }
     <a href="mailto:support@admitnote.com">support@admitnote.com</a>
   </p>
   <p style="margin-top:10px; font-size:0.75rem; opacity:0.7;">
-    © 2026 Jose Gude MD, MBI &nbsp;·&nbsp; Hospitalist · Boise VAMC &nbsp;·&nbsp; Clinical decision support only
+    © 2026 HospitalNotes &nbsp;·&nbsp; Jose Gude MD, MBI, Founder &amp; CEO &nbsp;·&nbsp; Clinical decision support only
   </p>
 </footer>
 
