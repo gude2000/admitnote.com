@@ -1375,25 +1375,20 @@ footer {
     <!-- Visual preview: see what it looks like on iPhone -->
     <div class="track-subhead">
       <h3>See every screen</h3>
-      <p>A visual preview of the AdmitNote experience &mdash; same UI on every device.</p>
+      <p>HospitalNotes follows one patient from admission to discharge. Tap any screen to enlarge it.</p>
     </div>
 
-    <!-- Phone gallery row 1 -->
+    <!-- Gallery: AdmitNote -->
+    <div style="text-align:center; margin:34px 0 18px;">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--blue-bright);">AdmitNote</div>
+      <div style="font-size:0.9rem; color:var(--white-dim); margin-top:6px;">The admission H&amp;P. Record the encounter and get a structured note, an assessment and plan, and the codes.</div>
+    </div>
     <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
       <div style="text-align:center;">
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="notes-list.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Notes List">
-          </div>
-        </div>
-        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Notes List</div>
-      </div>
-      <div style="text-align:center;">
-        <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
-          <div style="position:relative;">
-            <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="new-note.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="New Encounter">
+            <img src="new-note.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="New Note">
           </div>
         </div>
         <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">New Note</div>
@@ -1411,7 +1406,7 @@ footer {
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="note-structured.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Note Detail">
+            <img src="note-structured.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Structured HandP">
           </div>
         </div>
         <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Structured H&amp;P</div>
@@ -1420,66 +1415,132 @@ footer {
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="note-ap.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Assessment">
+            <img src="note-ap.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Assessment and Plan">
           </div>
         </div>
         <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Assessment &amp; Plan</div>
       </div>
-    </div>
-
-    <!-- Phone gallery row 2 -->
-    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:40px;">
       <div style="text-align:center;">
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="note-codes.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="ICD-10">
+            <img src="note-codes.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="ICD-10 and CPT">
           </div>
         </div>
         <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">ICD-10 &amp; CPT</div>
       </div>
+    </div>
+
+    <!-- Gallery: ProgNote -->
+    <div style="text-align:center; margin:34px 0 18px;">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--blue-bright);">ProgNote</div>
+      <div style="font-size:0.9rem; color:var(--white-dim); margin-top:6px;">The daily progress note. Yesterday's problem list is already there; dictate what changed.</div>
+    </div>
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
       <div style="text-align:center;">
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="clinical-scores.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Clinical Scores">
+            <img src="pn-patients.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Patient List">
           </div>
         </div>
-        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Clinical Scores</div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Patient List</div>
       </div>
       <div style="text-align:center;">
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="handoff-qr.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Note Menu">
+            <img src="pn-header.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Check First">
           </div>
         </div>
-        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Handoff QR</div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Check First</div>
       </div>
       <div style="text-align:center;">
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="onboarding-terms.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Help Guide">
+            <img src="pn-ap.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Assessment and Plan">
           </div>
         </div>
-        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Onboarding &amp; Terms</div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Assessment &amp; Plan</div>
       </div>
       <div style="text-align:center;">
         <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="position:relative;">
             <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
-            <img src="hipaa-notice.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Privacy Notice">
+            <img src="pn-micro.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Cultures and Sensitivities">
           </div>
         </div>
-        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Privacy / HIPAA</div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Cultures &amp; Sensitivities</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+          <div style="position:relative;">
+            <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
+            <img src="pn-goals.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Discharge Goals">
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Discharge Goals</div>
+      </div>
+    </div>
+
+    <!-- Gallery: DCNote -->
+    <div style="text-align:center; margin:34px 0 18px;">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--blue-bright);">DCNote</div>
+      <div style="font-size:0.9rem; color:var(--white-dim); margin-top:6px;">The discharge summary, built from the stay. Add the last day's decisions and read it through.</div>
+    </div>
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+      <div style="text-align:center;">
+        <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+          <div style="position:relative;">
+            <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
+            <img src="dc-top.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Discharge Summary">
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Discharge Summary</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+          <div style="position:relative;">
+            <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
+            <img src="dc-dx.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Final Diagnoses">
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Final Diagnoses</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+          <div style="position:relative;">
+            <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
+            <img src="dc-meds.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Medication Comparison">
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Medication Comparison</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+          <div style="position:relative;">
+            <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
+            <img src="dc-pending.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Pending and Follow-up">
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Pending &amp; Follow-up</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:140px; background:#1A1A2E; border-radius:26px; padding:7px; border:2px solid rgba(255,255,255,0.12); box-shadow:0 20px 40px rgba(0,0,0,0.6); transition:transform 0.3s; display:inline-block;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+          <div style="position:relative;">
+            <div style="position:absolute; top:10px; left:50%; transform:translateX(-50%); width:40px; height:5px; background:rgba(255,255,255,0.15); border-radius:3px; z-index:2;"></div>
+            <img src="dc-condition.png" style="width:100%; border-radius:20px; display:block; aspect-ratio:9/19.5; object-fit:cover; object-position:top;" alt="Condition at Discharge">
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:0.7rem; color:var(--white-dim);">Condition at Discharge</div>
       </div>
     </div>
 
     <!-- Manual CTA -->
     <div class="track-manual-link">
       <div class="track-manual-link-title">📘 Full walkthrough</div>
-      <div class="track-manual-link-desc">Sign-in, recording, cross-device handoff, clinical scores, export — every screen, explained.</div>
+      <div class="track-manual-link-desc">AdmitNote, ProgNote and DCNote, every screen explained: recording, daily notes, the discharge summary, hand-off, clinical scores, export.</div>
       <a href="manual.html" class="btn-primary">
         Open User Manual →
       </a>
